@@ -1,0 +1,7 @@
+node_modules/
+source/node_modules/
+source/dist/
+source/dist-web/
+.DS_Store
+Thumbs.db
+desktop.ini
