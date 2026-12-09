@@ -25,3 +25,9 @@ In Vercel, open **Project → Deployments**, find the last good deployment, and 
   4. Copy `dist-web/` into `../public/`, keeping `public/og.jpg`
 - `python3 build.py` (no argument) makes the single-file review version in `dist/`.
 - The optimised photos are already in `source/build/img/`. `imgs.py` and `swatch.py` regenerate them from the raw photos in `Riaz Civil and Interior/05 Web-ready photos`. Those raw photos are not in this repository.
+
+## Hosting
+
+- GitHub: Jamal-2002/loungecubeint (branch `main`)
+- Vercel: signed in with the Jamal-2002 GitHub account; every push to `main` redeploys loungecubeint.com automatically.
+- Domain: bought on Squarespace; DNS points to Vercel.
