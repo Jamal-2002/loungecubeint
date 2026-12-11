@@ -78,13 +78,33 @@ handover_=(P('M60 26 h96 v134 h-96z',L,0)+P('M68 34 h80 v118 h-80z',Lt,.2)+P('M1
  '<animateTransform attributeName="transform" type="rotate" values="-5 180 48;5 180 48;-5 180 48" dur="3.4s" %s/></g>'%SM)
 for k,v in [('measure',measure_),('design',design_),('make',make_),('install',install_),('handover',handover_)]: A['icon_'+k]=wrap(v)
 
-# ---------- 4. the Tidel Park reception, traced over the photograph ----------
-t=[]
-order={'room':0,'wall':.6,'desk':1.2,'panel':1.9,'card':2.2}
-for name,g in T.GROUPS:
-    if name=='room': g=[pl for pl in g if pl[0] not in ((128,560),(160,566),(80,880),(700,906),(1360,820))]
-    for k,pl in enumerate(g):
-        t.append('<path class="dr" pathLength="1" style="--i:%.2f" d="%s" stroke="%s" stroke-width="%s"%s/>'%(order[name]*4+k*.25,T.d(pl),NAVY if name!='panel' else OAKD,2 if name in('desk','panel') else 1.2,' stroke-opacity=".6"' if name=='room' else ''))
+# ---------- 4. the Tidel Park reception as a blueprint, traced over the photograph ----------
+INK='#f5f0e8'; OAKL='#d8b48a'
+c=T.c
+def poly(pts,fill,i,op=1): return '<polygon class="fade" style="--i:%s" points="%s" fill="%s" fill-opacity="%s"/>'%(i,' '.join('%.1f,%.1f'%p for p in pts),fill,op)
+t=['<defs><pattern id="bpg" width="40" height="40" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="40" y2="0" stroke="#fff" stroke-opacity=".07"/><line x1="0" y1="0" x2="0" y2="40" stroke="#fff" stroke-opacity=".07"/></pattern>'
+   '<pattern id="bpG" width="200" height="200" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="200" y2="0" stroke="#fff" stroke-opacity=".1"/><line x1="0" y1="0" x2="0" y2="200" stroke="#fff" stroke-opacity=".1"/></pattern>'
+   '<clipPath id="bpside"><polygon points="%s"/></clipPath></defs>'%' '.join('%.1f,%.1f'%p for p in [c(1207,140),c(1352,127),c(1352,810),c(1210,905)]),
+   '<rect width="1360" height="906" fill="#0a2550"/><rect width="1360" height="906" fill="url(#bpg)"/><rect width="1360" height="906" fill="url(#bpG)"/>']
+def lines(g,i0,w,op=1,col=INK):
+    return ''.join('<path class="dr" pathLength="1" style="--i:%.2f" d="%s" stroke="%s" stroke-width="%s"%s/>'%(i0+k*.25,T.d(pl),col,w,' stroke-opacity="%s"'%op if op<1 else '') for k,pl in enumerate(g))
+G=dict(T.GROUPS)
+room=[pl for pl in G['room'] if pl[0] not in ((128,560),(160,566),(80,880),(700,906),(1360,820))]
+t.append(lines(room,0,1.1,.6)); t.append(lines(G['wall'],2.4,1.7))
+t.append(''.join('<path class="dr" pathLength="1" style="--i:%.2f" d="M%d %d l-3 10 h10 z" stroke="%s" stroke-width="1.2"/>'%(4+k*.2,x,y,INK) for k,(x,y) in enumerate([(617,281),(680,274),(751,266),(828,258)])))
+# solid faces so lines behind the counter are hidden, then the counter itself
+t.append(poly([c(128,262),c(150,248),c(592,268),c(592,125),c(700,100),c(1352,127),c(1352,810),c(1210,905),c(133,700)],'#0a2550',4.6))
+t.append(poly([c(128,262),c(592,292),c(592,125),c(1207,140),c(1210,905),c(133,700)],'#123468',4.8,.55))
+t.append('<g clip-path="url(#bpside)" class="fade" style="--i:6.4">'+''.join('<line x1="%d" y1="440" x2="%d" y2="740" stroke="%s" stroke-opacity=".45"/>'%(x,x-90,INK) for x in range(850,1000,9))+'</g>')
+t.append(lines(G['desk'],4.8,2.4)); t.append(poly([c(624,108),c(1140,125),c(1143,547),c(624,490)],INK,7.4,.14)); t.append(lines(G['panel'],7.4,2.2,1,OAKL)); t.append(lines(G['card'],8.4,1.2))
+# callouts and title block (hidden on phones)
+def call(x,y,tx,ty,label,i,anchor='start'):
+    return '<g class="fade bp-t" style="--i:%s"><circle cx="%d" cy="%d" r="3.5" fill="%s"/><polyline points="%d,%d %d,%d %d,%d" stroke="%s" stroke-opacity=".8"/><text x="%d" y="%d" text-anchor="%s" class="bp-lab">%s</text></g>'%(i,x,y,OAKL,x,y,tx,ty,tx+(26 if anchor=='start' else -26),ty,OAKL,tx+(32 if anchor=='start' else -32),ty+6,anchor,label)
+t.append(call(960,330,1100,150,'Backlit brand wall',9))
+t.append(call(735,520,700,790,'White front panel',9.4,'end'))
+t.append(call(560,600,520,745,'Reception counter',9.8,'end'))
+t.append(call(425,400,300,170,'Glass entry door',10.2,'end'))
+t.append('<g class="fade bp-t" style="--i:10.6"><rect x="1010" y="716" width="330" height="92" stroke="%s" stroke-width="1.4" fill="#0a2550"/><line x1="1010" y1="762" x2="1340" y2="762" stroke="%s" stroke-opacity=".6"/><text x="1026" y="747" class="bp-tt">Reception, Intelizign</text><text x="1026" y="786" class="bp-ts">Tidel Park, Chennai. View from the entry.</text><text x="1026" y="801" class="bp-ts">Loungecube Interiors LLP. Not to scale.</text></g>'%(INK,INK))
 A['trace']='<svg class="db__lines" viewBox="0 0 1360 906" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+''.join(t)+'</svg>'
 
 # ---------- 5. the shaving ----------
@@ -102,5 +122,6 @@ for f_ in (.33,.66):
     s5+='<path class="dr" pathLength="1" style="--i:%s" d="M%s" stroke="%s" stroke-opacity=".5" stroke-width=".8"/>'%(.4+f_,' L'.join('%.1f %.1f'%q for q in pts),OAKD)
 s5+=P('M300 330 H620 V362 H300 Z',L,1)+''.join(P('M306 %d C380 %d 460 %d 614 %d'%(y,y-3,y+3,y),'stroke="%s" stroke-width=".8" stroke-opacity=".6"'%OAKD,1.2) for y in (340,350))+P('M612 300 L640 300 L650 330 L606 330 Z',L,1.3)
 A['shaving']='<svg viewBox="200 120 470 260" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s5+'</svg>'
+A.pop('rings');A.pop('studio')   # removed from the site at Namazi's request, 11 Dec
 json.dump(A,open('/home/claude/lci-site/gen/art.json','w'))
 print({k:len(v) for k,v in A.items()})

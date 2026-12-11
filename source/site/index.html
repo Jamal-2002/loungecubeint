@@ -716,6 +716,19 @@ select.fld,input.fld{field-sizing:content;min-width:6ch}
  .smap__ctas{justify-content:stretch}.smap__ctas .btn{flex:1;justify-content:center;padding:0 12px}
  .db__lines path{stroke-width:3.4}
 }
+
+/* ===== v9: plain Google map on Contact ===== */
+.gmap{border:1px solid var(--line);height:clamp(340px,42vw,520px);background:#e9e3d8}
+.gmap iframe{width:100%;height:100%;border:0;display:block}
+.gmap__bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px 24px;margin-top:16px}
+.gmap__bar p{margin:0;font-size:15px}.gmap__bar strong{font:400 19px var(--f-display);color:var(--navy-900);margin-right:10px}
+
+/* ===== v9: blueprint drawing ===== */
+.db__ph{background:#0a2550}
+.bp-lab{font:500 19px var(--f-sans);fill:#f5f0e8;letter-spacing:.02em}
+.bp-tt{font:400 22px var(--f-display);fill:#f5f0e8;letter-spacing:.06em}
+.bp-ts{font:400 12.5px var(--f-sans);fill:#d8b48a}
+@media (max-width:899px){.bp-t{display:none}}
 </style>
 </head>
 <body>

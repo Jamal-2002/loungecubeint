@@ -341,11 +341,6 @@ function aboutPage(){
    '<div data-fade><strong>3 machines</strong><span class="meta">Cut, press and edge, in-house</span></div>'+
    '<div data-fade><strong>1 team</strong><span class="meta">From measurement to handover</span></div>'+
   '</div></div></section>'+
-  '<section class="sec" style="padding-top:0"><div class="wrap"><div class="rg">'+
-   '<div><h2 class="display d-h1" data-split>A ring for every year</h2><p class="lead" data-fade style="margin-top:18px">Every year in the workshop adds a ring. The ones that mattered most are marked.</p>'+
-   '<ol class="rg__list"><li><b>2019</b>Loungecube starts in Chrompet</li><li><b>2024</b>Intelizign, Tidel Park, and the Residence on ECR</li><li><b>2025</b>Residence in Thiruvanmiyur</li><li><b>2026</b>This ring is still growing</li></ol></div>'+
-   '<div class="rg__art art" id="rgArt">'+SVG.rings+'</div>'+
-  '</div></div></section>'+
   '<section class="sec" style="padding-top:0"><div class="wrap"><div class="intro"><div><h2 class="display d-h1" data-split>Why the drawings</h2></div>'+
    '<div><p class="lead" data-fade>We draw before we cut. Every project starts as a measured drawing: the width, the height, the depth, and which way every shutter opens. The line drawings on this site are the same kind we make for your room.</p></div></div>'+
    '<div class="divider-draw draw-svg" aria-hidden="true" style="margin:clamp(48px,6vw,80px) 0 0">'+SVG.elevation_home+'</div></div></section>'+
@@ -383,9 +378,8 @@ function contactPage(){
   '</div>'+
   '</div></div></section>'+
   '<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2 class="display d-h1" data-split>Find the studio</h2></div>'+
-   '<div class="smap art" id="smap"><div class="smap__cover">'+SVG.studio+'</div>'+
-    '<div class="smap__card"><strong>Loungecube studio</strong><span>No. 119, 1st Floor, Anna Salai, Nagalkeni, Chrompet, Chennai 600 044</span></div>'+
-    '<div class="smap__ctas"><button class="btn" type="button" id="smapBtn">Show the map</button><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=No.+119+Anna+Salai+Nagalkeni+Chrompet+Chennai+600044" target="_blank" rel="noopener">Open in Google Maps</a></div>'+
+   '<div class="gmap"><iframe title="Google map showing the Loungecube studio on Anna Salai, Nagalkeni, Chrompet" src="https://www.google.com/maps?q=No.+119+Anna+Salai+Nagalkeni+Chrompet+Chennai+600044&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'+
+   '<div class="gmap__bar"><p><strong>Loungecube studio</strong> No. 119, 1st Floor, Anna Salai, Nagalkeni, Chrompet, Chennai 600 044</p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=No.+119+Anna+Salai+Nagalkeni+Chrompet+Chennai+600044" target="_blank" rel="noopener">Open in Google Maps</a></div>'+
    '</div></div></section>';
 }
 function formWire(){
@@ -552,10 +546,6 @@ function artWire(){
  var els=Array.prototype.slice.call(d.querySelectorAll('.art'));if(!els.length)return;
  function loops(el,on){el.querySelectorAll('svg').forEach(function(s){if(!s.pauseAnimations)return;if(on&&!RM)s.unpauseAnimations();else s.pauseAnimations()})}
  els.forEach(function(el){loops(el,false)});
- var rg=d.querySelector('#rgArt svg');
- if(rg){var mq=matchMedia('(max-width: 899px)'),fit=function(){rg.setAttribute('viewBox',mq.matches?'60 60 760 770':'0 0 1330 900')};fit();mq.addEventListener?mq.addEventListener('change',fit):mq.addListener(fit)}
- var mb=d.getElementById('smapBtn');
- if(mb)mb.addEventListener('click',function(){var m=d.getElementById('smap');m.querySelector('.smap__cover').innerHTML='<iframe title="Map showing the Loungecube studio in Chrompet" src="https://www.google.com/maps?q=No.+119+Anna+Salai+Nagalkeni+Chrompet+Chennai+600044&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';m.classList.add('smap--live');mb.remove()});
  var db=d.getElementById('db'),dbb=d.getElementById('dbBtn');
  if(db&&dbb)dbb.addEventListener('click',function(){db.classList.add('db--seen');var on=db.classList.toggle('db--draw');dbb.textContent=on?'See the photograph':'See the drawing'});
  if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return}
