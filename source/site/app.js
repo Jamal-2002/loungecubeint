@@ -412,6 +412,7 @@ function render(r,keep){
  var V={home:home,projects:projectsPage,workshop:workshopPage,services:servicesPage,about:aboutPage,contact:contactPage};
  if(!keep)main.innerHTML=r.name==='project'?projectPage(r.param):(V[r.name]?V[r.name]():notFound());
  main.removeAttribute('data-pre');
+ d.documentElement.dataset.route=r.name;
  var pp=r.name==='project'&&PROJECTS.filter(function(x){return x.slug===r.param})[0];
  d.title=r.name==='home'?'Loungecube Interiors — Interiors & Woodwork, Chennai':(pp?pp.name+', '+pp.place:(TITLES[r.name]||'Loungecube'))+' — Loungecube Interiors';
  var DESC={home:'Loungecube Interiors designs and builds interiors for homes and workplaces in Chennai. Every panel is cut, pressed and edge-banded in our own workshop. Since 2019.',projects:'Built work by Loungecube Interiors: Intelizign at Tidel Park, Residence in Thiruvanmiyur and a home on ECR, Chennai.',workshop:'Inside the Loungecube workshop in Chennai: a Felder panel saw, a Jai Modula cold press and a KDT edge bander.',services:'Modular kitchens, wardrobes, panelling and office fit-outs in Chennai, designed with you and made in our own workshop.',about:'Loungecube Interiors LLP, Chrompet, Chennai. Interiors and woodwork since 2019.',contact:'Book a site visit with Loungecube Interiors in Chrompet, Chennai. Call or WhatsApp +91 89398 93788.'};
@@ -531,6 +532,25 @@ function init(isFirst){
  });
  ScrollTrigger.refresh();
 }
+/* footer: the monogram routed into an oak plank, and the one-line booking form */
+function plankInit(){
+ var p=d.getElementById('plank');if(!p||p.querySelector('svg'))return;
+ p.insertAdjacentHTML('afterbegin',SVG.plank);
+ var s=p.querySelector('svg'),mq=matchMedia('(max-width: 899px)');
+ function fit(){s.setAttribute('viewBox',mq.matches?'0 0 700 420':'0 0 1440 420')}
+ fit();mq.addEventListener?mq.addEventListener('change',fit):mq.addListener(fit);
+}
+function ftrWire(){
+ var f=d.getElementById('ftrForm');if(!f)return;
+ f.addEventListener('submit',function(e){
+  e.preventDefault();var n=f.elements.name,ph=f.elements.phone,err=d.getElementById('ftrErr');
+  [n,ph].forEach(function(x){x.removeAttribute('aria-invalid')});
+  if(!n.value.trim()){n.setAttribute('aria-invalid','true');err.textContent='Add your name so we know who to ask for.';n.focus();return}
+  if(ph.value.replace(/\D/g,'').length<10){ph.setAttribute('aria-invalid','true');err.textContent='Add all 10 digits of your phone number so we can call you back.';ph.focus();return}
+  err.textContent='';
+  window.open(waLink(['Hi Loungecube, I found you on your website.','Name: '+n.value.trim(),'Phone: '+ph.value.trim(),'I would like to talk about '+f.elements.about.value+'.'].join('\n')),'_blank','noopener');
+ });
+}
 function stackInit(){
  var cards=gsap.utils.toArray('.scard');if(!cards.length)return;
  cards.forEach(function(c,i){
@@ -628,7 +648,7 @@ var skipLoader=true;
 if(hasGSAP&&!RM&&FINE&&window.innerWidth>=900)root.classList.add('anim-hero');
 function boot(){
  window.__lciBooted=true;
- var ftr=d.getElementById('ftr');if(ftr&&!ftr.querySelector('.contour'))ftr.insertAdjacentHTML('afterbegin','<div class="contour" aria-hidden="true">'+SVG.flowB+'</div>');
+ plankInit();ftrWire();
  if(window.__PRERENDER){render(parse());return}
  go();
  var ld=d.getElementById('loader');
