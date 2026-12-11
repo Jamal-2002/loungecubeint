@@ -124,7 +124,7 @@ function home(){
    '<div class="sec-head"><h2 class="display d-h1" data-split>Floor plan to front door</h2></div>'+
    '<div class="process">'+
     '<div class="process__line" aria-hidden="true">'+dim('',{draw:false})+'</div>'+
-    steps.map(function(s){return '<div class="step" data-fade><div class="step__ic" aria-hidden="true">'+SVG['icon_'+s[0]]+'</div><span class="num">'+s[1]+'</span><h3 class="d-label">'+s[2]+'</h3><p class="small" style="margin:0">'+s[3]+'</p></div>'}).join('')+
+    steps.map(function(s){return '<div class="step" data-fade><div class="step__ic art" aria-hidden="true">'+SVG['icon_'+s[0]]+'</div><span class="num">'+s[1]+'</span><h3 class="d-label">'+s[2]+'</h3><p class="small" style="margin:0">'+s[3]+'</p></div>'}).join('')+
    '</div>'+
    '<div style="margin-top:44px" data-fade><a class="ulink" href="#/services">How we work</a></div>'+
   '</div>'+
@@ -232,6 +232,7 @@ function projectPage(slug){
  var D=PDATA[slug], idx=PROJECTS.indexOf(p), nx=PROJECTS[(idx+1)%PROJECTS.length];
  var heroHTML=D.hero.length>1?'<div class="proj-hero__duo">'+D.hero.map(function(k,i){return '<button class="ph ph--par" data-reveal data-lb="'+k+'" aria-label="View larger: '+(ALT[k]||D.alt)+'">'+img(k,ALT[k]||D.alt,{eager:i===0})+'</button>'}).join('')+'</div>'
    :'<button class="ph ph--par" data-reveal data-lb="'+D.hero[0]+'" aria-label="View larger: '+D.alt+'" style="width:100%;aspect-ratio:16/8.6">'+img(D.hero[0],D.alt,{eager:true})+'</button>';
+ if(slug==='intelizign')heroHTML='<div class="db art" id="db"><button class="db__ph" data-lb="t02" aria-label="View larger: '+D.alt+'">'+SVG.trace+img('t02',D.alt,{eager:true})+'</button><div class="db__bar"><span class="caption-serif">Drawn first, then built.</span><button class="ulink" type="button" id="dbBtn">See the drawing</button></div></div>';
  return '<article><section class="proj-hero"><div class="wrap">'+
   '<div class="proj-hero__title"><div><a class="ulink" href="#/projects" data-fade style="margin-bottom:28px">All projects</a><span class="note" data-fade style="margin-top:22px">'+D.kicker+'</span><h1 class="display d-hero" data-split>'+p.name+'</h1></div>'+
   '<div><p class="statement" data-split style="font-size:clamp(24px,2.4vw,34px)">'+D.statement+'</p></div></div>'+
@@ -308,7 +309,7 @@ function servicesPage(){
    '<div><div class="ph svc__img ph--par" data-reveal>'+img('t14','Leadership cabin, Intelizign')+'</div><h2 class="display d-h1" data-split style="margin-bottom:22px">Workplace</h2><ul>'+wp.map(function(x){return '<li data-fade>'+x+'</li>'}).join('')+'</ul></div>'+
   '</div></div></section>'+
   '<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><div class="sec-head__row"><h2 class="display d-h1" data-split>Five steps, one team</h2>'+dim('')+'</div></div>'+
-   '<div class="srows">'+steps.map(function(s){return '<div class="srow" data-fade><div class="step__ic" aria-hidden="true">'+SVG['icon_'+s[0]]+'</div><span class="reason__n">'+s[1]+'</span><h3 class="d-label">'+s[2]+'</h3><p class="small" style="margin:0">'+s[3]+'</p></div>'}).join('')+'</div>'+
+   '<div class="srows">'+steps.map(function(s){return '<div class="srow" data-fade><div class="step__ic art" aria-hidden="true">'+SVG['icon_'+s[0]]+'</div><span class="reason__n">'+s[1]+'</span><h3 class="d-label">'+s[2]+'</h3><p class="small" style="margin:0">'+s[3]+'</p></div>'}).join('')+'</div>'+
   '</div></section>'+
   '<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><div class="sec-head__row"><h2 class="display d-h1" data-split>Materials, up close</h2>'+dim('')+'</div><p class="lead" data-fade style="margin-top:14px">Every swatch below is cropped from a finished Loungecube project, not a catalogue.</p></div>'+
    '<div class="swatches">'+[['sw_marble','Marble-effect laminate'],['sw_walnut','Walnut fluted panelling'],['sw_fluted','Fluted panels'],['sw_gloss','High-gloss shutters'],['sw_oak','Oak wood-grain'],['sw_shaker','Moulded shaker shutters'],['sw_frost','Frosted-band glass'],['sw_flutebase','Painted fluted base']].map(function(x){return '<figure class="swatch" style="margin:0"><div class="ph" data-reveal>'+img(x[0],x[1])+'</div><p>'+x[1]+'</p></figure>'}).join('')+'</div>'+
@@ -339,6 +340,11 @@ function aboutPage(){
    '<div data-fade><strong>2019</strong><span class="meta">Set up in Chennai</span></div>'+
    '<div data-fade><strong>3 machines</strong><span class="meta">Cut, press and edge, in-house</span></div>'+
    '<div data-fade><strong>1 team</strong><span class="meta">From measurement to handover</span></div>'+
+  '</div></div></section>'+
+  '<section class="sec" style="padding-top:0"><div class="wrap"><div class="rg">'+
+   '<div><h2 class="display d-h1" data-split>A ring for every year</h2><p class="lead" data-fade style="margin-top:18px">Every year in the workshop adds a ring. The ones that mattered most are marked.</p>'+
+   '<ol class="rg__list"><li><b>2019</b>Loungecube starts in Chrompet</li><li><b>2024</b>Intelizign, Tidel Park, and the Residence on ECR</li><li><b>2025</b>Residence in Thiruvanmiyur</li><li><b>2026</b>This ring is still growing</li></ol></div>'+
+   '<div class="rg__art art" id="rgArt">'+SVG.rings+'</div>'+
   '</div></div></section>'+
   '<section class="sec" style="padding-top:0"><div class="wrap"><div class="intro"><div><h2 class="display d-h1" data-split>Why the drawings</h2></div>'+
    '<div><p class="lead" data-fade>We draw before we cut. Every project starts as a measured drawing: the width, the height, the depth, and which way every shutter opens. The line drawings on this site are the same kind we make for your room.</p></div></div>'+
@@ -375,7 +381,12 @@ function contactPage(){
   '<h3 class="d-label" style="margin-top:44px">What happens next</h3><div class="nexts">'+[['01','We reply on WhatsApp or call you back.'],['02','We visit, measure and listen.'],['03','You get layouts and drawings to agree, before anything is cut.']].map(function(x){return '<div><span class="reason__n">'+x[0]+'</span><p class="small" style="margin:0">'+x[1]+'</p></div>'}).join('')+'</div>'+
   '<p style="margin-top:26px"><a class="ulink js-wa-port" href="#">Get our portfolio on WhatsApp</a></p>'+
   '</div>'+
-  '</div></div></section>';
+  '</div></div></section>'+
+  '<section class="sec" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2 class="display d-h1" data-split>Find the studio</h2></div>'+
+   '<div class="smap art" id="smap"><div class="smap__cover">'+SVG.studio+'</div>'+
+    '<div class="smap__card"><strong>Loungecube studio</strong><span>No. 119, 1st Floor, Anna Salai, Nagalkeni, Chrompet, Chennai 600 044</span></div>'+
+    '<div class="smap__ctas"><button class="btn" type="button" id="smapBtn">Show the map</button><a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=No.+119+Anna+Salai+Nagalkeni+Chrompet+Chennai+600044" target="_blank" rel="noopener">Open in Google Maps</a></div>'+
+   '</div></div></section>';
 }
 function formWire(){
  var f=d.getElementById('enq');if(!f)return;var via='wa';
@@ -394,7 +405,7 @@ function formWire(){
   else location.href='mailto:rzahmed.lci@gmail.com?subject='+encodeURIComponent('Site visit enquiry from '+v('name'))+'&body='+encodeURIComponent(t);
  });
 }
-function notFound(){return '<section class="phead"><div class="contour contour--phead" aria-hidden="true">'+SVG.flowC+'</div><div class="wrap"><h1 class="display d-hero">This page isn\u2019t here</h1><div class="hero__ctas" style="margin-top:30px"><a class="btn" href="#/">Back to Home</a></div></div></section>'}
+function notFound(){return '<section class="phead nf"><div class="contour contour--phead" aria-hidden="true">'+SVG.flowC+'</div><div class="wrap"><div class="nf__grid"><div class="nf__art art">'+SVG.shaving+'</div><div><h1 class="display d-hero">This page got planed away</h1><p class="lead" style="margin-top:18px">The link you followed doesn\u2019t lead anywhere any more. Everything else is still here.</p><div class="hero__ctas" style="margin-top:30px"><a class="btn" href="#/">Back to the home page</a><a class="ulink" href="#/projects">See our projects</a></div></div></div></div></section>'}
 
 /* ---------------- holding page (next iteration) ---------------- */
 var TITLES={projects:'Projects',workshop:'Workshop',services:'Services',about:'About',contact:'Contact',project:'Project'};
@@ -420,6 +431,7 @@ function render(r,keep){
  var nv=r.name==='project'?'projects':r.name;
  d.querySelectorAll('[data-nav]').forEach(function(a){if(a.dataset.nav===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  wire();
+ artWire();
 }
 function go(){
  var r=parse(); if(current&&current.name===r.name&&current.param===r.param)return;
@@ -533,6 +545,23 @@ function init(isFirst){
  ScrollTrigger.refresh();
 }
 /* footer: the monogram routed into an oak plank, and the one-line booking form */
+/* artwork: draw in when seen; small loops run only while on screen */
+var artIO=null;
+function artWire(){
+ if(artIO){artIO.disconnect();artIO=null}
+ var els=Array.prototype.slice.call(d.querySelectorAll('.art'));if(!els.length)return;
+ function loops(el,on){el.querySelectorAll('svg').forEach(function(s){if(!s.pauseAnimations)return;if(on&&!RM)s.unpauseAnimations();else s.pauseAnimations()})}
+ els.forEach(function(el){loops(el,false)});
+ var rg=d.querySelector('#rgArt svg');
+ if(rg){var mq=matchMedia('(max-width: 899px)'),fit=function(){rg.setAttribute('viewBox',mq.matches?'60 60 760 770':'0 0 1330 900')};fit();mq.addEventListener?mq.addEventListener('change',fit):mq.addListener(fit)}
+ var mb=d.getElementById('smapBtn');
+ if(mb)mb.addEventListener('click',function(){var m=d.getElementById('smap');m.querySelector('.smap__cover').innerHTML='<iframe title="Map showing the Loungecube studio in Chrompet" src="https://www.google.com/maps?q=No.+119+Anna+Salai+Nagalkeni+Chrompet+Chennai+600044&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';m.classList.add('smap--live');mb.remove()});
+ var db=d.getElementById('db'),dbb=d.getElementById('dbBtn');
+ if(db&&dbb)dbb.addEventListener('click',function(){db.classList.add('db--seen');var on=db.classList.toggle('db--draw');dbb.textContent=on?'See the photograph':'See the drawing'});
+ if(!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});return}
+ artIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');loops(e.target,e.isIntersecting)})},{threshold:.2});
+ els.forEach(function(el){artIO.observe(el)});
+}
 function plankInit(){
  var p=d.getElementById('plank');if(!p||p.querySelector('svg'))return;
  p.insertAdjacentHTML('afterbegin',SVG.plank);

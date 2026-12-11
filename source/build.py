@@ -32,7 +32,7 @@ for n in ['measure','design','make','install','handover']: SVG['icon_'+n]=svgfil
 q=svgfile(I+'quill-swash.svg').replace('#05193A','#ffffff').replace('#fbf8f2','#12264a')
 SVG['quill_rev']=q
 for n in ['wardrobe-drawn-to-measure','panel-anatomy','elevation-home','elevation-workplace']: SVG[n.replace('-','_')]=svgfile(I+n+'.svg')
-SVG.update(json.load(open('gen/contours.json')));SVG.update(json.load(open('gen/plank.json')))
+SVG.update(json.load(open('gen/contours.json')));SVG.update(json.load(open('gen/plank.json')));SVG.update(json.load(open('gen/art.json')))
 data='var IMG='+json.dumps(IMG)+';\nvar META='+json.dumps({k:meta[k] for k in IMG})+';\nvar SVG='+json.dumps(SVG)+';'
 WEB=len(sys.argv)>1 and sys.argv[1]=='web'
 if WEB:
